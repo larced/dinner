@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="sv">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Citron & Dill — Lax och Smörpotatis</title>
+<title>Lemon & Dill — Salmon and Butter Potatoes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;1,9..144,450&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -29,6 +29,39 @@
     -webkit-font-smoothing:antialiased;
   }
   .wrap{max-width:1180px;margin:0 auto;padding:0 28px;}
+
+  /* ---------- LANGUAGE TOGGLE ---------- */
+  .lang-toggle{
+    position:fixed;
+    top:22px;right:22px;
+    z-index:50;
+    display:flex;
+    background:var(--spruce-deep);
+    border-radius:999px;
+    padding:4px;
+    box-shadow:0 6px 18px rgba(27,43,33,0.25);
+  }
+  .lang-toggle button{
+    border:none;
+    background:transparent;
+    color:rgba(239,233,218,0.55);
+    font-family:'Inter',sans-serif;
+    font-size:12.5px;
+    font-weight:600;
+    letter-spacing:0.04em;
+    padding:8px 16px;
+    border-radius:999px;
+    cursor:pointer;
+    transition:background .2s ease, color .2s ease;
+  }
+  .lang-toggle button.active{
+    background:var(--gold);
+    color:var(--spruce-deep);
+  }
+  @media (max-width:640px){
+    .lang-toggle{top:14px;right:14px;}
+    .lang-toggle button{padding:7px 12px;font-size:11.5px;}
+  }
 
   /* ---------- HERO ---------- */
   .hero{
@@ -286,19 +319,39 @@
     font-size:12px;
     color:#8b9184;
   }
+
+  /* ---------- i18n ---------- */
+  [data-sv]{display:none;}
+  html[lang="sv"] [data-en]{display:none;}
+  html[lang="sv"] [data-sv]{display:inline;}
+  html[lang="sv"] [data-sv].block{display:block;}
+  html[lang="sv"] [data-sv].flex-item{display:block;}
 </style>
 </head>
 <body>
 
+<div class="lang-toggle">
+  <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
+  <button id="btn-sv" onclick="setLang('sv')">SV</button>
+</div>
+
 <section class="hero">
   <div class="wrap">
-    <div class="eyebrow">Vardagsmiddag för 4</div>
-    <h1 class="title">Citron, dill<br>& <em>smör</em></h1>
-    <p class="hero-sub">Ugnsbakad lax med citron och färska örter, tillsammans med smälta smörpotatisar i en blank citron- och dillsås. Måtten är omräknade till dl, msk, tsk och gram — och ugnen till celsius.</p>
+    <div class="eyebrow">
+      <span data-en>Weeknight Dinner for 4</span><span data-sv>Vardagsmiddag för 4</span>
+    </div>
+    <h1 class="title">
+      <span data-en>Lemon, Dill<br>& <em>Butter</em></span>
+      <span data-sv>Citron, Dill<br>& <em>Smör</em></span>
+    </h1>
+    <p class="hero-sub">
+      <span data-en>Oven-baked salmon with lemon and fresh herbs, alongside melt-in-your-mouth butter potatoes in a glossy lemon-dill sauce. Measurements are given in dl, msk, tsk, and grams — oven temperatures in Celsius.</span>
+      <span data-sv>Ugnsbakad lax med citron och färska örter, tillsammans med smälta smörpotatisar i en blank citron- och dillsås. Måtten anges i dl, msk, tsk och gram — ugnstemperaturer i Celsius.</span>
+    </p>
     <div class="hero-meta">
-      <div><strong>2</strong>rätter</div>
-      <div><strong>~50 min</strong>total tid</div>
-      <div><strong>200–220°C</strong>ugnstemperatur</div>
+      <div><strong>2</strong><span data-en>dishes</span><span data-sv>rätter</span></div>
+      <div><strong>~50 min</strong><span data-en>total time</span><span data-sv>total tid</span></div>
+      <div><strong>200–220°C</strong><span data-en>oven temp</span><span data-sv>ugnstemperatur</span></div>
     </div>
   </div>
   <svg class="sprig" viewBox="0 0 200 300" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -319,7 +372,10 @@
 <section class="note">
   <div class="wrap note-inner">
     <svg viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5z" stroke="currentColor" stroke-width="1.4"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="1.4"/></svg>
-    <div>Ursprungsrecepten är från <b>The Kitchn</b> (amerikanska mått i cups/oz/°F). Här är de omräknade till svenska hushållsmått — <b>dl, msk, tsk, gram och °C</b> — och avrundade till praktiska mängder.</div>
+    <div>
+      <span data-en>The original recipes are from <b>The Kitchn</b> (American measurements in cups/oz/°F). Here they're converted to Swedish kitchen units — <b>dl, msk, tsk, grams, and °C</b> — and rounded to practical amounts.</span>
+      <span data-sv>Ursprungsrecepten är från <b>The Kitchn</b> (amerikanska mått i cups/oz/°F). Här är de omräknade till svenska hushållsmått — <b>dl, msk, tsk, gram och °C</b> — och avrundade till praktiska mängder.</span>
+    </div>
   </div>
 </section>
 
@@ -329,81 +385,126 @@
   <!-- ================= POTATOES ================= -->
   <article class="card">
     <div class="card-top">
-      <div class="tag">Tillbehör</div>
-      <h2>Citron- &amp; dillpotatis</h2>
-      <p class="desc">Fondantpotatis — stekt gyllenbrun och sedan sakta braiserad i buljong tills den blir smältande mör, avslutad med en blank sås av smör, citron och färsk dill.</p>
+      <div class="tag"><span data-en>Side Dish</span><span data-sv>Tillbehör</span></div>
+      <h2><span data-en>Lemon &amp; Dill Potatoes</span><span data-sv>Citron- &amp; Dillpotatis</span></h2>
+      <p class="desc">
+        <span data-en>Fondant potatoes — seared golden, then slowly braised in broth until melt-in-your-mouth tender, finished with a glossy butter, lemon, and fresh dill sauce.</span>
+        <span data-sv>Fondantpotatis — stekt gyllenbrun och sedan sakta braiserad i buljong tills den blir smältande mör, avslutad med en blank sås av smör, citron och färsk dill.</span>
+      </p>
       <div class="stat-row">
-        <div class="stat"><strong>4–6</strong>portioner</div>
-        <div class="stat"><strong>10 min</strong>förberedelse</div>
-        <div class="stat"><strong>50 min</strong>tillagning</div>
-        <div class="stat"><strong>220°C</strong>ugn</div>
+        <div class="stat"><strong>4–6</strong><span data-en>servings</span><span data-sv>portioner</span></div>
+        <div class="stat"><strong>10 min</strong><span data-en>prep</span><span data-sv>förberedelse</span></div>
+        <div class="stat"><strong>50 min</strong><span data-en>cook</span><span data-sv>tillagning</span></div>
+        <div class="stat"><strong>220°C</strong><span data-en>oven</span><span data-sv>ugn</span></div>
       </div>
     </div>
 
     <div class="card-body">
-      <h3 class="section-h">Ingredienser</h3>
+      <h3 class="section-h"><span data-en>Ingredients</span><span data-sv>Ingredienser</span></h3>
       <ul class="ingredients">
-        <li><span class="amt">900 g</span><span>fasta potatisar (t.ex. Yukon Gold / mandelpotatis), skalade och skurna i 2,5 cm skivor</span></li>
-        <li><span class="amt">2 msk</span><span>olivolja</span></li>
-        <li><span class="amt">1 tsk</span><span>salt, plus lite extra vid behov</span></li>
-        <li><span class="amt">1 krm</span><span>nymalen svartpeppar</span></li>
-        <li><span class="amt">4 klyftor</span><span>vitlök, krossade och skalade</span></li>
-        <li><span class="amt">85 g</span><span>kallt smör, i 6 bitar</span></li>
-        <li><span class="amt">1,75 dl</span><span>kycklingbuljong eller grönsaksbuljong</span></li>
-        <li><span class="amt">0,6 dl</span><span>färskpressad citronsaft (av 1–1½ citron)</span></li>
-        <li><span class="amt">1 msk</span><span>finhackad färsk dill</span></li>
+        <li><span class="amt">900 g</span><span><span data-en>firm potatoes (e.g. Yukon Gold), peeled and cut into 2.5 cm rounds</span><span data-sv>fasta potatisar (t.ex. Yukon Gold), skalade och skurna i 2,5 cm skivor</span></span></li>
+        <li><span class="amt">2 msk</span><span><span data-en>olive oil</span><span data-sv>olivolja</span></span></li>
+        <li><span class="amt">1 tsk</span><span><span data-en>salt, plus more as needed</span><span data-sv>salt, plus lite extra vid behov</span></span></li>
+        <li><span class="amt">1 krm</span><span><span data-en>freshly ground black pepper</span><span data-sv>nymalen svartpeppar</span></span></li>
+        <li><span class="amt">4 <span data-en>cloves</span><span data-sv>klyftor</span></span><span><span data-en>garlic, smashed and peeled</span><span data-sv>vitlök, krossade och skalade</span></span></li>
+        <li><span class="amt">85 g</span><span><span data-en>cold unsalted butter, in 6 pieces</span><span data-sv>kallt smör, i 6 bitar</span></span></li>
+        <li><span class="amt">1,75 dl</span><span><span data-en>low-sodium chicken broth or vegetable broth</span><span data-sv>kycklingbuljong eller grönsaksbuljong</span></span></li>
+        <li><span class="amt">0,6 dl</span><span><span data-en>freshly squeezed lemon juice (from 1–1½ lemons)</span><span data-sv>färskpressad citronsaft (av 1–1½ citron)</span></span></li>
+        <li><span class="amt">1 msk</span><span><span data-en>finely chopped fresh dill</span><span data-sv>finhackad färsk dill</span></span></li>
       </ul>
 
-      <h3 class="section-h">Gör så här</h3>
+      <h3 class="section-h"><span data-en>Method</span><span data-sv>Gör så här</span></h3>
       <ol class="steps">
-        <li><b>Värm ugnen till 220°C.</b> Skala 900 g potatis, putsa ändarna och skiva i 2,5 cm tjocka skivor.</li>
-        <li><b>Stek potatisen.</b> Hetta upp 2 msk olivolja i en 30 cm ugnsfast stekpanna på medelhög värme. Lägg i potatisskivorna i ett lager och stek gyllenbruna, 3–4 minuter per sida.</li>
-        <li><b>Krydda och tillsätt vätska.</b> Stäng av värmen. Salta med 1 tsk salt och 1 krm peppar. Lägg vitlöksklyftorna och 4 av smörbitarna (ca 57 g) mellan potatisarna. Häll över 1,75 dl buljong och 0,6 dl citronsaft.</li>
-        <li><b>In i ugnen.</b> Ställ pannan i ugnen och rosta tills potatisen är mör, 35–40 minuter.</li>
-        <li><b>Vänd upp såsen.</b> Ta ut pannan och skjut potatisen åt sidan. Rör ner resterande smör (2 msk / ca 28 g) och 1 msk hackad dill tills smöret smält och såsen blivit blank. Smaka av med mer salt vid behov.</li>
-        <li><b>Servera.</b> Skeda såsen över potatisen och servera direkt.</li>
+        <li>
+          <span data-en><b>Heat the oven to 220°C.</b> Peel 900 g potatoes, trim the ends, and slice into 2.5 cm thick rounds.</span>
+          <span data-sv><b>Värm ugnen till 220°C.</b> Skala 900 g potatis, putsa ändarna och skiva i 2,5 cm tjocka skivor.</span>
+        </li>
+        <li>
+          <span data-en><b>Sear the potatoes.</b> Heat 2 msk olive oil in a 30 cm oven-safe frying pan over medium-high heat. Add the potato rounds in a single layer and cook until golden-brown, 3–4 minutes per side.</span>
+          <span data-sv><b>Stek potatisen.</b> Hetta upp 2 msk olivolja i en 30 cm ugnsfast stekpanna på medelhög värme. Lägg i potatisskivorna i ett lager och stek gyllenbruna, 3–4 minuter per sida.</span>
+        </li>
+        <li>
+          <span data-en><b>Season and add liquid.</b> Turn off the heat. Season with 1 tsk salt and 1 krm pepper. Tuck the garlic cloves and 4 of the butter pieces (about 57 g) between the potatoes. Pour in 1,75 dl broth and 0,6 dl lemon juice.</span>
+          <span data-sv><b>Krydda och tillsätt vätska.</b> Stäng av värmen. Salta med 1 tsk salt och 1 krm peppar. Lägg vitlöksklyftorna och 4 av smörbitarna (ca 57 g) mellan potatisarna. Häll över 1,75 dl buljong och 0,6 dl citronsaft.</span>
+        </li>
+        <li>
+          <span data-en><b>Into the oven.</b> Transfer the pan to the oven and roast until the potatoes are fork-tender, 35–40 minutes.</span>
+          <span data-sv><b>In i ugnen.</b> Ställ pannan i ugnen och rosta tills potatisen är mör, 35–40 minuter.</span>
+        </li>
+        <li>
+          <span data-en><b>Finish the sauce.</b> Remove the pan and push the potatoes to one side. Stir in the remaining butter (2 msk / about 28 g) and 1 msk chopped dill until melted and glossy. Taste and add more salt if needed.</span>
+          <span data-sv><b>Vänd upp såsen.</b> Ta ut pannan och skjut potatisen åt sidan. Rör ner resterande smör (2 msk / ca 28 g) och 1 msk hackad dill tills smöret smält och såsen blivit blank. Smaka av med mer salt vid behov.</span>
+        </li>
+        <li>
+          <span data-en><b>Serve.</b> Spoon the sauce over the potatoes and serve right away.</span>
+          <span data-sv><b>Servera.</b> Skeda såsen över potatisen och servera direkt.</span>
+        </li>
       </ol>
 
-      <div class="callout"><b>Förvaring:</b> Håller sig i lufttät burk i kylen upp till 4 dagar.</div>
+      <div class="callout">
+        <span data-en><b>Storage:</b> Keeps in an airtight container in the fridge for up to 4 days.</span>
+        <span data-sv><b>Förvaring:</b> Håller sig i lufttät burk i kylen upp till 4 dagar.</span>
+      </div>
     </div>
   </article>
 
   <!-- ================= SALMON ================= -->
   <article class="card">
     <div class="card-top">
-      <div class="tag">Huvudrätt</div>
-      <h2>Citron- &amp; örtbakad lax</h2>
-      <p class="desc">Ugnsbakade laxfiléer, penslade med olivolja och toppade med en blandning av citronskal, citronsaft, färska örter och vitlök. Klar på under 15 minuter i ugnen.</p>
+      <div class="tag"><span data-en>Main Dish</span><span data-sv>Huvudrätt</span></div>
+      <h2><span data-en>Lemon &amp; Herb Baked Salmon</span><span data-sv>Citron- &amp; Örtbakad Lax</span></h2>
+      <p class="desc">
+        <span data-en>Oven-baked salmon fillets, brushed with olive oil and topped with a mixture of lemon zest, lemon juice, fresh herbs, and garlic. Ready in under 15 minutes.</span>
+        <span data-sv>Ugnsbakade laxfiléer, penslade med olivolja och toppade med en blandning av citronskal, citronsaft, färska örter och vitlök. Klar på under 15 minuter.</span>
+      </p>
       <div class="stat-row">
-        <div class="stat"><strong>4</strong>portioner</div>
-        <div class="stat"><strong>10 min</strong>förberedelse</div>
-        <div class="stat"><strong>12–15 min</strong>tillagning</div>
-        <div class="stat"><strong>200°C</strong>ugn</div>
+        <div class="stat"><strong>4</strong><span data-en>servings</span><span data-sv>portioner</span></div>
+        <div class="stat"><strong>10 min</strong><span data-en>prep</span><span data-sv>förberedelse</span></div>
+        <div class="stat"><strong>12–15 min</strong><span data-en>cook</span><span data-sv>tillagning</span></div>
+        <div class="stat"><strong>200°C</strong><span data-en>oven</span><span data-sv>ugn</span></div>
       </div>
     </div>
 
     <div class="card-body">
-      <h3 class="section-h">Ingredienser</h3>
+      <h3 class="section-h"><span data-en>Ingredients</span><span data-sv>Ingredienser</span></h3>
       <ul class="ingredients">
-        <li><span class="amt">1 st</span><span>stor citron</span></li>
-        <li><span class="amt">1 msk</span><span>finhackade färska örter, t.ex. persilja, dill eller en blandning</span></li>
-        <li><span class="amt">1 klyfta</span><span>vitlök, finhackad</span></li>
-        <li><span class="amt">4 st</span><span>laxfiléer, ca 170 g/st</span></li>
-        <li><span class="amt">1 msk</span><span>olivolja</span></li>
-        <li><span class="amt">1/2 tsk</span><span>salt</span></li>
-        <li><span class="amt">1 krm</span><span>nymalen svartpeppar</span></li>
+        <li><span class="amt">1</span><span><span data-en>large lemon</span><span data-sv>stor citron</span></span></li>
+        <li><span class="amt">1 msk</span><span><span data-en>finely chopped fresh herbs, such as parsley, dill, or a mix</span><span data-sv>finhackade färska örter, t.ex. persilja, dill eller en blandning</span></span></li>
+        <li><span class="amt">1 <span data-en>clove</span><span data-sv>klyfta</span></span><span><span data-en>garlic, minced</span><span data-sv>vitlök, finhackad</span></span></li>
+        <li><span class="amt">4</span><span><span data-en>salmon fillets, about 170 g each</span><span data-sv>laxfiléer, ca 170 g/st</span></span></li>
+        <li><span class="amt">1 msk</span><span><span data-en>olive oil</span><span data-sv>olivolja</span></span></li>
+        <li><span class="amt">1/2 tsk</span><span><span data-en>salt</span><span data-sv>salt</span></span></li>
+        <li><span class="amt">1 krm</span><span><span data-en>freshly ground black pepper</span><span data-sv>nymalen svartpeppar</span></span></li>
       </ul>
 
-      <h3 class="section-h">Gör så här</h3>
+      <h3 class="section-h"><span data-en>Method</span><span data-sv>Gör så här</span></h3>
       <ol class="steps">
-        <li><b>Värm ugnen till 200°C.</b> Klä en plåt med bakplåtspapper.</li>
-        <li><b>Gör citrontoppingen.</b> Riv skalet av halva citronen fint i en liten skål. Pressa saften ur samma halva ner i skålen. Skär resten av citronen i 4 klyftor och spara till servering.</li>
-        <li><b>Blanda toppingen.</b> Rör ner 1 msk hackade örter och den finhackade vitlöksklyftan i citronblandningen.</li>
-        <li><b>Förbered laxen.</b> Klappa filéerna torra med hushållspapper och lägg dem på plåten. Pensla med 1 msk olivolja, salta med 1/2 tsk salt och peppra med 1 krm peppar. Lägg med skinnsidan nedåt och skeda över citron- och örtblandningen jämnt.</li>
-        <li><b>Baka.</b> Grädda tills laxen är ogenomskinlig och lätt flagar sig med en gaffel, 12–15 minuter. Innertemperaturen i den tjockaste delen bör vara <b>49–54°C</b> för rosa mitt eller <b>57–63°C</b> för genomstekt. Servera med citronklyftorna.</li>
+        <li>
+          <span data-en><b>Heat the oven to 200°C.</b> Line a rimmed baking sheet with parchment paper.</span>
+          <span data-sv><b>Värm ugnen till 200°C.</b> Klä en plåt med bakplåtspapper.</span>
+        </li>
+        <li>
+          <span data-en><b>Make the lemon topping.</b> Finely grate the zest of half the lemon into a small bowl. Juice that same half into the bowl. Cut the remaining half into 4 wedges and set aside for serving.</span>
+          <span data-sv><b>Gör citrontoppingen.</b> Riv skalet av halva citronen fint i en liten skål. Pressa saften ur samma halva ner i skålen. Skär resten av citronen i 4 klyftor och spara till servering.</span>
+        </li>
+        <li>
+          <span data-en><b>Mix the topping.</b> Stir 1 msk chopped herbs and the minced garlic clove into the lemon mixture.</span>
+          <span data-sv><b>Blanda toppingen.</b> Rör ner 1 msk hackade örter och den finhackade vitlöksklyftan i citronblandningen.</span>
+        </li>
+        <li>
+          <span data-en><b>Prepare the salmon.</b> Pat the fillets dry with paper towels and place on the baking sheet. Brush with 1 msk olive oil, then season with 1/2 tsk salt and 1 krm pepper. Arrange skin-side down and spoon the lemon-herb mixture evenly over the top.</span>
+          <span data-sv><b>Förbered laxen.</b> Klappa filéerna torra med hushållspapper och lägg dem på plåten. Pensla med 1 msk olivolja, salta med 1/2 tsk salt och peppra med 1 krm peppar. Lägg med skinnsidan nedåt och skeda över citron- och örtblandningen jämnt.</span>
+        </li>
+        <li>
+          <span data-en><b>Bake.</b> Bake until the salmon is opaque and flakes easily with a fork, 12–15 minutes. An instant-read thermometer in the thickest part should read <b>49–54°C</b> for medium-rare or <b>57–63°C</b> for well-done. Serve with the lemon wedges.</span>
+          <span data-sv><b>Baka.</b> Grädda tills laxen är ogenomskinlig och lätt flagar sig med en gaffel, 12–15 minuter. Innertemperaturen i den tjockaste delen bör vara <b>49–54°C</b> för rosa mitt eller <b>57–63°C</b> för genomstekt. Servera med citronklyftorna.</span>
+        </li>
       </ol>
 
-      <div class="callout"><b>Förvaring:</b> Håller sig i lufttät burk i kylen upp till 2 dagar. Aluminiumfolie kan användas istället för bakplåtspapper — pensla då fisken (även undersidan) med olja innan den läggs på folien.</div>
+      <div class="callout">
+        <span data-en><b>Storage:</b> Keeps in an airtight container in the fridge for up to 2 days. Aluminum foil can be used instead of parchment — brush the fish (including the underside) with oil first if you do.</span>
+        <span data-sv><b>Förvaring:</b> Håller sig i lufttät burk i kylen upp till 2 dagar. Aluminiumfolie kan användas istället för bakplåtspapper — pensla då fisken (även undersidan) med olja innan den läggs på folien.</span>
+      </div>
     </div>
   </article>
 
@@ -411,9 +512,17 @@
 </div>
 
 <footer>
-  <p>God middag.</p>
-  <span>Baserat på recept från The Kitchn — omräknat till svenska mått</span>
+  <p><span data-en>Enjoy your dinner.</span><span data-sv>God middag.</span></p>
+  <span><span data-en>Based on recipes from The Kitchn — measurements in Swedish kitchen units</span><span data-sv>Baserat på recept från The Kitchn — mått i svenska hushållsenheter</span></span>
 </footer>
+
+<script>
+  function setLang(lang){
+    document.documentElement.setAttribute('lang', lang);
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.getElementById('btn-sv').classList.toggle('active', lang === 'sv');
+  }
+</script>
 
 </body>
 </html>
