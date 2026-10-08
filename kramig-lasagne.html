@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#b5472f">
+<title>Krämig lasagne med extra allt</title>
+<style>
+  :root{
+    --bg:#fbf6ef; --card:#ffffff; --ink:#2b211c; --muted:#7a6a60;
+    --accent:#b5472f; --accent-soft:#f6e3dc; --line:#eadfd3; --ok:#3f8f5a;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#1c1613; --card:#2a211d; --ink:#f3e9e1; --muted:#b3a095;
+           --accent:#e07a5f; --accent-soft:#3a2924; --line:#3d302a; --ok:#6cc68a; }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  header{
+    background:var(--accent); color:#fff;
+    padding:calc(env(safe-area-inset-top) + 22px) 18px 20px;
+  }
+  header h1{margin:0 0 6px; font-size:1.65rem; line-height:1.15; letter-spacing:-.01em}
+  header p{margin:0; opacity:.92; font-size:.95rem}
+
+  .wake{
+    position:sticky; top:0; z-index:10;
+    background:var(--card); border-bottom:1px solid var(--line);
+    display:flex; align-items:center; gap:12px; padding:12px 18px;
+    box-shadow:0 2px 8px rgba(0,0,0,.06);
+  }
+  .wake .txt{flex:1; min-width:0}
+  .wake strong{display:block; font-size:.98rem}
+  .wake small{display:block; color:var(--muted); font-size:.8rem; line-height:1.3}
+  .switch{position:relative; width:58px; height:34px; flex:none}
+  .switch input{opacity:0; position:absolute; inset:0; width:100%; height:100%; margin:0; z-index:2; cursor:pointer}
+  .track{position:absolute; inset:0; background:#c9bdb3; border-radius:34px; transition:background .2s}
+  .track::after{
+    content:""; position:absolute; top:3px; left:3px; width:28px; height:28px;
+    background:#fff; border-radius:50%; transition:transform .2s; box-shadow:0 1px 3px rgba(0,0,0,.3);
+  }
+  .switch input:checked + .track{background:var(--ok)}
+  .switch input:checked + .track::after{transform:translateX(24px)}
+  .switch input:disabled{cursor:not-allowed}
+  .switch input:disabled + .track{opacity:.45}
+
+  main{padding:16px 14px 40px; max-width:720px; margin:0 auto}
+  .facts{display:flex; gap:10px; margin-bottom:16px}
+  .fact{flex:1; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px 12px; text-align:center}
+  .fact b{display:block; font-size:1.05rem}
+  .fact span{font-size:.75rem; color:var(--muted)}
+
+  section{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:16px 16px 8px; margin-bottom:16px}
+  h2{margin:0 0 10px; font-size:1.2rem}
+  h3{
+    margin:16px 0 6px; font-size:.78rem; text-transform:uppercase; letter-spacing:.08em;
+    color:var(--accent); font-weight:700;
+  }
+  h3:first-of-type{margin-top:4px}
+
+  ul.checks, ol.steps{list-style:none; margin:0; padding:0}
+  .checks li, .steps li{border-top:1px solid var(--line)}
+  .checks li:first-child, .steps li:first-child{border-top:0}
+  label.row{display:flex; gap:12px; align-items:flex-start; padding:11px 2px; cursor:pointer}
+  label.row input{
+    appearance:none; -webkit-appearance:none; flex:none;
+    width:24px; height:24px; margin:1px 0 0; border:2px solid var(--accent); border-radius:7px;
+    background:transparent; position:relative; transition:background .15s;
+  }
+  label.row input:checked{background:var(--accent)}
+  label.row input:checked::after{
+    content:""; position:absolute; left:6px; top:2px; width:6px; height:11px;
+    border:solid #fff; border-width:0 2.5px 2.5px 0; transform:rotate(45deg);
+  }
+  label.row span{flex:1}
+  label.row input:checked + span{opacity:.5; text-decoration:line-through}
+  .amt{font-weight:600}
+
+  .steps{counter-reset:s}
+  .steps label.row{padding:14px 2px}
+  .steps .num{
+    flex:none; width:28px; height:28px; border-radius:50%; background:var(--accent-soft); color:var(--accent);
+    font-weight:700; font-size:.9rem; display:grid; place-items:center; margin-top:0;
+  }
+  .steps .body{flex:1}
+  .steps .body b.t{display:block; margin-bottom:2px}
+  .steps input{margin-top:3px}
+  .steps label.row input:checked ~ .body{opacity:.5}
+  .steps label.row input:checked ~ .num{background:var(--ok); color:#fff}
+
+  .tip{
+    background:var(--accent-soft); border-radius:14px; padding:12px 14px; margin:6px 0 14px; font-size:.95rem;
+  }
+  .tip b{color:var(--accent)}
+  .temp{white-space:nowrap; font-weight:700; color:var(--accent)}
+
+  .reset{
+    display:block; width:100%; margin:4px 0 14px; padding:12px; border-radius:12px;
+    border:1.5px solid var(--line); background:transparent; color:var(--muted); font:inherit; font-size:.9rem;
+  }
+  footer{text-align:center; color:var(--muted); font-size:.8rem; padding:0 18px 26px}
+  footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Krämig lasagne med extra allt</h1>
+  <p>Zeinas Kitchen · en hel långpanna, ca 8 stora portioner</p>
+</header>
+
+<div class="wake">
+  <div class="txt">
+    <strong>Håll skärmen tänd</strong>
+    <small id="wakeStatus">Stäng av skärmlåset medan du lagar mat</small>
+  </div>
+  <label class="switch" aria-label="Håll skärmen tänd">
+    <input type="checkbox" id="wakeToggle">
+    <span class="track"></span>
+  </label>
+</div>
+
+<main>
+  <div class="facts">
+    <div class="fact"><b>~8</b><span>portioner</span></div>
+    <div class="fact"><b>30–45 min</b><span>köttfärssås</span></div>
+    <div class="fact"><b>40 + 10 min</b><span>i ugnen</span></div>
+  </div>
+
+  <section>
+    <h2>Ingredienser</h2>
+
+    <h3>Lasagneplattor</h3>
+    <ul class="checks">
+      <li><label class="row"><input type="checkbox"><span><span class="amt">Ca 24 st</span> lasagneplattor (färska eller torkade, se tips)</span></label></li>
+    </ul>
+
+    <h3>Köttfärssås</h3>
+    <ul class="checks">
+      <li><label class="row"><input type="checkbox"><span><span class="amt">900 g</span> köttfärs</span></label></li>
+      <li><label class="row"><input type="checkbox"><span><span class="amt">1 stor</span> lök</span></label></li>
+      <li><label class="row"><input type="checkbox"><span><span class="amt">2</span> morötter</span></label></li>
+      <li><label class="row"><input type="checkbox"><span><span class="amt">3–4 st</span> selleristjälkar</span></label></li>
+      <li><label class="row"><input type="checkbox"><span><span class="amt">6 st</span> vitlöksklyftor</span></label></li>
+      <li><label class="row"><input type="checkbox"><span><span class="amt">2 pkt</span> krossad tomat (à 400 g)</span></label></li>
+      <li><label class="row"><input type="checkbox"><span><span class="amt">4–5 msk</span> tomatpuré</span></label></li>
+      <li><label class="row"><input type="checkbox"><span><span class="amt">Ca 3–4 dl</span> vatten</span></label></li>
+    </ul>
+
+    <h3>Kryddor</h3>
+    <ul class="checks">
+      <li><label class="row"><input type="checkbox"><span><span class="amt">1–2 tsk</span> dijonsenap</span></label></li>
+      <li><label class="row"><input type="checkbox"><span><span class="amt">1 msk</span> balsamvinäger</span></label></li>
+      <li><label class="row"><input type="checkbox"><span><span class="amt">1 msk</span> torkad oregano</span></label></li>
+      <li><label class="row"><input type="checkbox"><span><span class="amt">1 msk</span> torkad basilika</span></label></li>
+      <li><label class="row"><input type="checkbox"><span><span class="amt">2 tsk</span> paprikapulver</span></label></li>
+      <li><label class="row"><input type="checkbox"><span>Salt &amp; svartpeppar</span></label></li>
+    </ul>
+
+    <h3>Béchamelsås</h3>
+    <ul class="checks">
+      <li><label class="row"><input type="checkbox"><span><span class="amt">1 l</span> mjölk (3 % fetthalt)</span></label></li>
+      <li><label class="row"><input type="checkbox"><span><span class="amt">1 dl</span> vetemjöl</span></label></li>
+      <li><label class="row"><input type="checkbox"><span><span class="amt">25 g</span> smör</span></label></li>
+      <li><label class="row"><input type="checkbox"><span>Muskotnöt</span></label></li>
+      <li><label class="row"><input type="checkbox"><span>Salt</span></label></li>
+      <li><label class="row"><input type="checkbox"><span><span class="amt">300–400 g</span> riven ost (blanda gärna olika sorter) – ca hälften i såsen och hälften ovanpå</span></label></li>
+    </ul>
+
+    <div class="tip" style="margin-top:14px">
+      <b>Tips!</b> Förkoka torkade lasagneplattor så att de mjuknar lite – då blir lasagnen superkrämig. Doppa 2–3 plattor i taget i kokande vatten i ca 1 min. Låt dem inte fastna i varandra, de klibbar lätt ihop. Färska plattor behöver du inte förkoka.
+    </div>
+  </section>
+
+  <section>
+    <h2>Gör så här</h2>
+
+    <h3>Köttfärssås</h3>
+    <ol class="steps">
+      <li><label class="row"><input type="checkbox"><span class="num">1</span><span class="body">Finhacka lök och selleri, riv moroten grovt. Fräs i olja tills det mjuknar och får färg.</span></label></li>
+      <li><label class="row"><input type="checkbox"><span class="num">2</span><span class="body">Tillsätt köttfärsen och stek en stund.</span></label></li>
+      <li><label class="row"><input type="checkbox"><span class="num">3</span><span class="body">Pressa i vitlöken, krydda med basilika, oregano och paprikapulver och rör om.</span></label></li>
+      <li><label class="row"><input type="checkbox"><span class="num">4</span><span class="body">Lägg i tomatpurén och fräs den lite med köttet.</span></label></li>
+      <li><label class="row"><input type="checkbox"><span class="num">5</span><span class="body">Häll på krossad tomat och hett vatten. Rör om och tillsätt resten (senap, balsamvinäger, salt och peppar). Såsen ska vara lite rinnig så att lasagnen inte blir torr.</span></label></li>
+      <li><label class="row"><input type="checkbox"><span class="num">6</span><span class="body">Lägg på lock och låt puttra i <b>ca 30–45 min</b>. Rör om då och då.</span></label></li>
+    </ol>
+
+    <h3>Béchamelsås</h3>
+    <ol class="steps">
+      <li><label class="row"><input type="checkbox"><span class="num">7</span><span class="body">Hetta upp smöret i en kastrull, vänd i mjölet och fräs.</span></label></li>
+      <li><label class="row"><input type="checkbox"><span class="num">8</span><span class="body">Blanda i mjölken och koka upp under omrörning. När såsen börjar tjockna sänker du värmen och låter den sjuda långsamt i <b>3 min</b>. Låt den inte brännas i botten.</span></label></li>
+      <li><label class="row"><input type="checkbox"><span class="num">9</span><span class="body">Riv i lite muskotnöt och salta. Vänd i osten (spara lite till ovanpå) och rör tills den smälter. Dra av från värmen.</span></label></li>
+    </ol>
+
+    <h3>Montera &amp; grädda</h3>
+    <ol class="steps">
+      <li><label class="row"><input type="checkbox"><span class="num">10</span><span class="body">Värm ugnen till <span class="temp">200°</span>.</span></label></li>
+      <li><label class="row"><input type="checkbox"><span class="num">11</span><span class="body">Bred lite béchamelsås i botten av ugnsformen så att hela botten är täckt.</span></label></li>
+      <li><label class="row"><input type="checkbox"><span class="num">12</span><span class="body">Lägg ett lager lasagneplattor, sedan köttfärssås och lite béchamelsås över varje portionsbit.</span></label></li>
+      <li><label class="row"><input type="checkbox"><span class="num">13</span><span class="body">Lägg ett andra lager plattor och gör likadant.</span></label></li>
+      <li><label class="row"><input type="checkbox"><span class="num">14</span><span class="body">Avsluta med ett sista lager plattor och häll resten av béchamelsåsen över.</span></label></li>
+      <li><label class="row"><input type="checkbox"><span class="num">15</span><span class="body">In i ugnen och sänk värmen till <span class="temp">175°</span>. Grädda långsamt i <b>ca 40 min</b>.</span></label></li>
+      <li><label class="row"><input type="checkbox"><span class="num">16</span><span class="body">Ta ut formen. Höj ugnen till <span class="temp">225°</span>, strö över riven ost och grädda i <b>ca 10 min</b> tills toppen fått lite färg.</span></label></li>
+      <li><label class="row"><input type="checkbox"><span class="num">17</span><span class="body">Ta ut och låt vila i <b>ca 15 min</b>. Servera!</span></label></li>
+    </ol>
+
+    <div class="tip" style="margin-top:14px">
+      <b>Servera gärna</b> med pizzasallad (recept på zeinaskitchen.se/pizzasallad).
+    </div>
+  </section>
+
+  <button class="reset" id="reset">Nollställ alla bockar</button>
+</main>
+
+<footer>
+  Recept av Zeina Mourtada –
+  <a href="https://zeinaskitchen.se/kramig-lasagne-med-extra-allt/">originalet på Zeinas Kitchen</a>
+</footer>
+
+<script>
+(function(){
+  // ---------- Håll skärmen tänd ----------
+  var toggle = document.getElementById('wakeToggle');
+  var status = document.getElementById('wakeStatus');
+  var lock = null;
+  var wanted = false;
+  var IDLE = 'Stäng av skärmlåset medan du lagar mat';
+
+  function supported(){ return 'wakeLock' in navigator; }
+
+  async function acquire(){
+    try{
+      lock = await navigator.wakeLock.request('screen');
+      lock.addEventListener('release', function(){ lock = null; });
+      status.textContent = 'På – skärmen går inte i vila';
+      return true;
+    }catch(e){
+      lock = null;
+      toggle.checked = false;
+      wanted = false;
+      status.textContent = 'Kunde inte aktivera (batterisparläge?). Försök igen.';
+      return false;
+    }
+  }
+
+  async function release(){
+    try{ if(lock){ await lock.release(); } }catch(e){}
+    lock = null;
+    status.textContent = IDLE;
+  }
+
+  if(!supported() || !window.isSecureContext){
+    toggle.disabled = true;
+    status.textContent = window.isSecureContext
+      ? 'Din webbläsare stödjer inte detta'
+      : 'Kräver https – öppna sidan via en länk istället för som fil';
+  }
+
+  toggle.addEventListener('change', function(){
+    wanted = toggle.checked;
+    if(wanted){ acquire(); } else { release(); }
+    try{ localStorage.setItem('lasagne-wake', wanted ? '1' : '0'); }catch(e){}
+  });
+
+  // Skärmlåset släpps när fliken döljs – ta det igen när du kommer tillbaka
+  document.addEventListener('visibilitychange', function(){
+    if(document.visibilityState === 'visible' && wanted && !lock){ acquire(); }
+  });
+
+  // ---------- Bocka av ingredienser & steg ----------
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('label.row input[type=checkbox]'));
+  var KEY = 'lasagne-checks';
+  var saved = [];
+  try{ saved = JSON.parse(localStorage.getItem(KEY) || '[]'); }catch(e){}
+  boxes.forEach(function(b, i){
+    b.checked = !!saved[i];
+    b.addEventListener('change', function(){
+      try{ localStorage.setItem(KEY, JSON.stringify(boxes.map(function(x){ return x.checked; }))); }catch(e){}
+    });
+  });
+  document.getElementById('reset').addEventListener('click', function(){
+    boxes.forEach(function(b){ b.checked = false; });
+    try{ localStorage.removeItem(KEY); }catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
