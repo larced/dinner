@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#a0692a">
+<title>Wallenbergare med potatismos</title>
+<style>
+  :root{
+    --bg:#fbf6ef; --card:#ffffff; --ink:#2b211c; --muted:#7a6a60;
+    --accent:#a0692a; --accent-soft:#f5e8d4; --line:#eadfd3; --ok:#3f8f5a;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#1c1613; --card:#2a211d; --ink:#f3e9e1; --muted:#b3a095;
+           --accent:#d9a35c; --accent-soft:#3a2f22; --line:#3d302a; --ok:#6cc68a; }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  header{
+    background:var(--accent); color:#fff;
+    padding:calc(env(safe-area-inset-top) + 22px) 18px 20px;
+  }
+  header h1{margin:0 0 6px; font-size:1.65rem; line-height:1.15; letter-spacing:-.01em}
+  header p{margin:0; opacity:.92; font-size:.95rem}
+
+  .wake{
+    position:sticky; top:0; z-index:10;
+    background:var(--card); border-bottom:1px solid var(--line);
+    display:flex; align-items:center; gap:12px; padding:12px 18px;
+    box-shadow:0 2px 8px rgba(0,0,0,.06);
+  }
+  .wake .txt{flex:1; min-width:0}
+  .wake strong{display:block; font-size:.98rem}
+  .wake small{display:block; color:var(--muted); font-size:.8rem; line-height:1.3}
+  .switch{position:relative; width:58px; height:34px; flex:none}
+  .switch input{opacity:0; position:absolute; inset:0; width:100%; height:100%; margin:0; z-index:2; cursor:pointer}
+  .track{position:absolute; inset:0; background:#c9bdb3; border-radius:34px; transition:background .2s}
+  .track::after{
+    content:""; position:absolute; top:3px; left:3px; width:28px; height:28px;
+    background:#fff; border-radius:50%; transition:transform .2s; box-shadow:0 1px 3px rgba(0,0,0,.3);
+  }
+  .switch input:checked + .track{background:var(--ok)}
+  .switch input:checked + .track::after{transform:translateX(24px)}
+  .switch input:disabled{cursor:not-allowed}
+  .switch input:disabled + .track{opacity:.45}
+
+  main{padding:16px 14px 40px; max-width:720px; margin:0 auto}
+  .facts{display:flex; gap:10px; margin-bottom:16px}
+  .fact{flex:1; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px 12px; text-align:center}
+  .fact b{display:block; font-size:1.05rem}
+  .fact span{font-size:.75rem; color:var(--muted)}
+
+  section{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:16px 16px 8px; margin-bottom:16px}
+  h2{margin:0 0 10px; font-size:1.2rem}
+  h3{
+    margin:16px 0 6px; font-size:.78rem; text-transform:uppercase; letter-spacing:.08em;
+    color:var(--accent); font-weight:700;
+  }
+  h3:first-of-type{margin-top:4px}
+
+  ul.checks, ol.steps{list-style:none; margin:0; padding:0}
+  .checks li, .steps li{border-top:1px solid var(--line)}
+  .checks li:first-child, .steps li:first-child{border-top:0}
+  label.row{display:flex; gap:12px; align-items:flex-start; padding:11px 2px; cursor:pointer}
+  label.row input{
+    appearance:none; -webkit-appearance:none; flex:none;
+    width:24px; height:24px; margin:1px 0 0; border:2px solid var(--accent); border-radius:7px;
+    background:transparent; position:relative; transition:background .15s;
+  }
+  label.row input:checked{background:var(--accent)}
+  label.row input:checked::after{
+    content:""; position:absolute; left:6px; top:2px; width:6px; height:11px;
+    border:solid #fff; border-width:0 2.5px 2.5px 0; transform:rotate(45deg);
+  }
+  label.row span{flex:1}
+  label.row input:checked + span{opacity:.5; text-decoration:line-through}
+  .amt{font-weight:600}
+
+  .steps{counter-reset:s}
+  .steps label.row{padding:14px 2px}
+  .steps .num{
+    flex:none; width:28px; height:28px; border-radius:50%; background:var(--accent-soft); color:var(--accent);
+    font-weight:700; font-size:.9rem; display:grid; place-items:center; margin-top:0;
+  }
+  .steps .body{flex:1}
+  .steps .body b.t{display:block; margin-bottom:2px}
+  .steps input{margin-top:3px}
+  .steps label.row input:checked ~ .body{opacity:.5}
+  .steps label.row input:checked ~ .num{background:var(--ok); color:#fff}
+
+  .tip{
+    background:var(--accent-soft); border-radius:14px; padding:12px 14px; margin:6px 0 14px; font-size:.95rem;
+  }
+  .tip b{color:var(--accent)}
+  .temp{white-space:nowrap; font-weight:700; color:var(--accent)}
+
+  .reset{
+    display:block; width:100%; margin:4px 0 14px; padding:12px; border-radius:12px;
+    border:1.5px solid var(--line); background:transparent; color:var(--muted); font:inherit; font-size:.9rem;
+  }
+  footer{text-align:center; color:var(--muted); font-size:.8rem; padding:0 18px 26px}
+  footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Wallenbergare</h1>
+  <p>Klassisk husmanslyx · 4 portioner, med potatismos, ärtor, lingon och skirat smör</p>
+</header>
+
+<div class="wake">
+  <div class="txt">
+    <strong>Håll skärmen tänd</strong>
+    <small id="wakeStatus">Stäng av skärmlåset medan du lagar mat</small>
+  </div>
+  <label class="switch" aria-label="Håll skärmen tänd">
+    <input type="checkbox" id="wakeToggle">
+    <span class="track"></span>
+  </label>
+</div>
+
+<main>
+  <div class="facts">
+    <div class="fact"><b>4</b><span>portioner</span></div>
+    <div class="fact"><b>30 min</b><span>i kylen</span></div>
+    <div class="fact"><b>ca 1 h 15</b><span>totalt</span></div>
+  </div>
+
+  <div class="tip">
+    <b>Hemligheten:</b> allt ska vara <b>iskallt</b> – färs, äggulor, grädde och gärna bunken. Då blir smeten len och biffarna saftiga och fluffiga.
+  </div>
+
+  <section>
+    <h2>Ingredienser</h2>
+
+    <h3>Wallenbergare</h3>
+    <ul class="checks">
+      <li><label class="row"><input type="checkbox"><span><span class="amt">500 g</span> kalvfärs, gärna finmalen (be om dubbelmalen i köttdisken)</span></label></li>
+      <li><label class="row"><input type="checkbox"><span><span class="amt">4</span> äggulor</span></label></li>
+      <li><label class="row"><input type="checkbox"><span><span class="amt">3 dl</span> vispgrädde, kall</span></label></li>
+      <li><label class="row"><input type="checkbox"><span><span class="amt">1 tsk</span> salt</span></label></li>
+      <li><label class="row"><input type="checkbox"><span><span class="amt">½ tsk</span> nymald vitpeppar</span></label></li>
+      <li><label class="row"><input type="checkbox"><span><span class="amt">Ca 2 dl</span> ströbröd eller panko</span></label></li>
+      <li><label class="row"><input type="checkbox"><span><span class="amt">Ca 50 g</span> smör till stekning</span></label></li>
+    </ul>
+
+    <h3>Potatismos</h3>
+    <ul class="checks">
+      <li><label class="row"><input type="checkbox"><span><span class="amt">1 kg</span> mjölig potatis</span></label></li>
+      <li><label class="row"><input type="checkbox"><span><span class="amt">2–3 dl</span> mjölk</span></label></li>
+      <li><label class="row"><input type="checkbox"><span><span class="amt">50 g</span> smör</span></label></li>
+      <li><label class="row"><input type="checkbox"><span>Salt, vitpeppar och lite riven muskotnöt</span></label></li>
+    </ul>
+
+    <h3>Till servering</h3>
+    <ul class="checks">
+      <li><label class="row"><input type="checkbox"><span><span class="amt">300 g</span> gröna ärtor (frysta går bra)</span></label></li>
+      <li><label class="row"><input type="checkbox"><span><span class="amt">Ca 1 dl</span> rårörda lingon eller lingonsylt</span></label></li>
+      <li><label class="row"><input type="checkbox"><span><span class="amt">75 g</span> smör till skirat smör</span></label></li>
+      <li><label class="row"><input type="checkbox"><span>Färsk persilja eller dill (valfritt)</span></label></li>
+    </ul>
+
+    <div class="tip" style="margin-top:14px">
+      <b>Ingen kalvfärs?</b> Det går med fläsk- och nötfärs blandat, men smaken blir kraftigare och konsistensen mindre len. Kalv är det klassiska.
+    </div>
+  </section>
+
+  <section>
+    <h2>Gör så här</h2>
+
+    <h3>Smeten</h3>
+    <ol class="steps">
+      <li><label class="row"><input type="checkbox"><span class="num">1</span><span class="body">Ställ bunken och grädden i kylen (eller frysen) en stund innan du börjar.</span></label></li>
+      <li><label class="row"><input type="checkbox"><span class="num">2</span><span class="body">Blanda färsen med salt och vitpeppar i den kalla bunken. Arbeta med slev eller i matberedare tills färsen blir seg och klibbig.</span></label></li>
+      <li><label class="row"><input type="checkbox"><span class="num">3</span><span class="body">Tillsätt äggulorna en i taget och arbeta in varje gula ordentligt.</span></label></li>
+      <li><label class="row"><input type="checkbox"><span class="num">4</span><span class="body">Häll i den kalla grädden <b>lite i taget</b> och arbeta hela tiden, så att smeten tar upp den innan nästa skvätt. Den ska bli len och lös – lösare än vanlig köttfärssmet.</span></label></li>
+      <li><label class="row"><input type="checkbox"><span class="num">5</span><span class="body">Stek en liten provbit och smaka av saltet. Ställ sedan smeten i kylen i <b>ca 30 min</b> så att den stelnar och blir lättare att forma.</span></label></li>
+    </ol>
+
+    <h3>Potatismos (medan smeten vilar)</h3>
+    <ol class="steps">
+      <li><label class="row"><input type="checkbox"><span class="num">6</span><span class="body">Skala potatisen, dela de stora, och koka mjuk i saltat vatten i <b>ca 20 min</b>.</span></label></li>
+      <li><label class="row"><input type="checkbox"><span class="num">7</span><span class="body">Värm mjölken. Häll av potatisen, låt ånga av en minut och mosa. Rör i smör och varm mjölk tills moset är krämigt. Smaka av med salt, vitpeppar och muskot. Håll varmt under lock.</span></label></li>
+    </ol>
+
+    <h3>Forma &amp; stek</h3>
+    <ol class="steps">
+      <li><label class="row"><input type="checkbox"><span class="num">8</span><span class="body">Häll ströbrödet på ett fat. Forma smeten till <b>4 stora</b> (eller 6 mindre) runda biffar, ca 2 cm tjocka, med kalla, blöta händer. Vänd dem försiktigt i ströbrödet – de är mjuka.</span></label></li>
+      <li><label class="row"><input type="checkbox"><span class="num">9</span><span class="body">Hetta upp smöret i en stekpanna på <b>medelvärme</b>. Smöret ska fräsa, inte brännas.</span></label></li>
+      <li><label class="row"><input type="checkbox"><span class="num">10</span><span class="body">Stek biffarna i <b>ca 4–5 min per sida</b> tills de är gyllene och genomstekta – innertemperatur <span class="temp">72°</span>. Sänk värmen om panneringen tar färg för fort. Har du många biffar kan de stå i ugnen på <span class="temp">100°</span> medan resten steks.</span></label></li>
+      <li><label class="row"><input type="checkbox"><span class="num">11</span><span class="body">Låt biffarna vila ett par minuter.</span></label></li>
+    </ol>
+
+    <h3>Tillbehör &amp; servering</h3>
+    <ol class="steps">
+      <li><label class="row"><input type="checkbox"><span class="num">12</span><span class="body">Skirat smör: smält smöret på låg värme i en liten kastrull och skumma bort det vita skummet. Häll av det klara smöret.</span></label></li>
+      <li><label class="row"><input type="checkbox"><span class="num">13</span><span class="body">Koka ärtorna i lättsaltat vatten i <b>ca 2–3 min</b>. Häll av och klicka gärna i lite smör.</span></label></li>
+      <li><label class="row"><input type="checkbox"><span class="num">14</span><span class="body">Lägg upp en wallenbergare med potatismos, ärtor och lingon. Ringla det skirade smöret över biffen och moset. Smaklig måltid!</span></label></li>
+    </ol>
+
+    <div class="tip" style="margin-top:14px">
+      <b>Tips!</b> Smeten kan göras några timmar i förväg och stå i kylen. Vill du ha något syrligt till kan du pressa lite citron över biffen.
+    </div>
+  </section>
+
+  <button class="reset" id="reset">Nollställ alla bockar</button>
+</main>
+
+<footer>
+  Klassiskt svenskt husmansrecept
+</footer>
+
+<script>
+(function(){
+  // ---------- Håll skärmen tänd ----------
+  var toggle = document.getElementById('wakeToggle');
+  var status = document.getElementById('wakeStatus');
+  var lock = null;
+  var wanted = false;
+  var IDLE = 'Stäng av skärmlåset medan du lagar mat';
+
+  function supported(){ return 'wakeLock' in navigator; }
+
+  async function acquire(){
+    try{
+      lock = await navigator.wakeLock.request('screen');
+      lock.addEventListener('release', function(){ lock = null; });
+      status.textContent = 'På – skärmen går inte i vila';
+      return true;
+    }catch(e){
+      lock = null;
+      toggle.checked = false;
+      wanted = false;
+      status.textContent = 'Kunde inte aktivera (batterisparläge?). Försök igen.';
+      return false;
+    }
+  }
+
+  async function release(){
+    try{ if(lock){ await lock.release(); } }catch(e){}
+    lock = null;
+    status.textContent = IDLE;
+  }
+
+  if(!supported() || !window.isSecureContext){
+    toggle.disabled = true;
+    status.textContent = window.isSecureContext
+      ? 'Din webbläsare stödjer inte detta'
+      : 'Kräver https – öppna sidan via en länk istället för som fil';
+  }
+
+  toggle.addEventListener('change', function(){
+    wanted = toggle.checked;
+    if(wanted){ acquire(); } else { release(); }
+    try{ localStorage.setItem('wallenbergare-wake', wanted ? '1' : '0'); }catch(e){}
+  });
+
+  // Skärmlåset släpps när fliken döljs – ta det igen när du kommer tillbaka
+  document.addEventListener('visibilitychange', function(){
+    if(document.visibilityState === 'visible' && wanted && !lock){ acquire(); }
+  });
+
+  // ---------- Bocka av ingredienser & steg ----------
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('label.row input[type=checkbox]'));
+  var KEY = 'wallenbergare-checks';
+  var saved = [];
+  try{ saved = JSON.parse(localStorage.getItem(KEY) || '[]'); }catch(e){}
+  boxes.forEach(function(b, i){
+    b.checked = !!saved[i];
+    b.addEventListener('change', function(){
+      try{ localStorage.setItem(KEY, JSON.stringify(boxes.map(function(x){ return x.checked; }))); }catch(e){}
+    });
+  });
+  document.getElementById('reset').addEventListener('click', function(){
+    boxes.forEach(function(b){ b.checked = false; });
+    try{ localStorage.removeItem(KEY); }catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
