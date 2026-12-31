@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#b84a62">
+<title>Räkrisotto med citron</title>
+<style>
+  :root{
+    --bg:#fbf6ef; --card:#ffffff; --ink:#2b211c; --muted:#7a6a60;
+    --accent:#b84a62; --accent-soft:#f8e3e7; --line:#eadfd3; --ok:#3f8f5a;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#1c1613; --card:#2a211d; --ink:#f3e9e1; --muted:#b3a095;
+           --accent:#e88a9c; --accent-soft:#3a272b; --line:#3d302a; --ok:#6cc68a; }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  header{
+    background:var(--accent); color:#fff;
+    padding:calc(env(safe-area-inset-top) + 22px) 18px 20px;
+  }
+  header .back{display:inline-block; color:#fff; opacity:.85; text-decoration:none; font-size:.88rem; font-weight:600; margin-bottom:10px}
+  header h1{margin:0 0 6px; font-size:1.65rem; line-height:1.15; letter-spacing:-.01em}
+  header p{margin:0; opacity:.92; font-size:.95rem}
+
+  .wake{
+    position:sticky; top:0; z-index:10;
+    background:var(--card); border-bottom:1px solid var(--line);
+    display:flex; align-items:center; gap:12px; padding:12px 18px;
+    box-shadow:0 2px 8px rgba(0,0,0,.06);
+  }
+  .wake .txt{flex:1; min-width:0}
+  .wake strong{display:block; font-size:.98rem}
+  .wake small{display:block; color:var(--muted); font-size:.8rem; line-height:1.3}
+  .switch{position:relative; width:58px; height:34px; flex:none}
+  .switch input{opacity:0; position:absolute; inset:0; width:100%; height:100%; margin:0; z-index:2; cursor:pointer}
+  .track{position:absolute; inset:0; background:#c9bdb3; border-radius:34px; transition:background .2s}
+  .track::after{
+    content:""; position:absolute; top:3px; left:3px; width:28px; height:28px;
+    background:#fff; border-radius:50%; transition:transform .2s; box-shadow:0 1px 3px rgba(0,0,0,.3);
+  }
+  .switch input:checked + .track{background:var(--ok)}
+  .switch input:checked + .track::after{transform:translateX(24px)}
+  .switch input:disabled{cursor:not-allowed}
+  .switch input:disabled + .track{opacity:.45}
+
+  main{padding:16px 14px 40px; max-width:720px; margin:0 auto}
+  .facts{display:flex; gap:10px; margin-bottom:16px}
+  .fact{flex:1; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px 12px; text-align:center}
+  .fact b{display:block; font-size:1.05rem}
+  .fact span{font-size:.75rem; color:var(--muted)}
+
+  section{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:16px 16px 8px; margin-bottom:16px}
+  h2{margin:0 0 10px; font-size:1.2rem}
+  h3{
+    margin:16px 0 6px; font-size:.78rem; text-transform:uppercase; letter-spacing:.08em;
+    color:var(--accent); font-weight:700;
+  }
+  h3:first-of-type{margin-top:4px}
+
+  ul.checks, ol.steps{list-style:none; margin:0; padding:0}
+  .checks li, .steps li{border-top:1px solid var(--line)}
+  .checks li:first-child, .steps li:first-child{border-top:0}
+  label.row{display:flex; gap:12px; align-items:flex-start; padding:11px 2px; cursor:pointer}
+  label.row input{
+    appearance:none; -webkit-appearance:none; flex:none;
+    width:24px; height:24px; margin:1px 0 0; border:2px solid var(--accent); border-radius:7px;
+    background:transparent; position:relative; transition:background .15s;
+  }
+  label.row input:checked{background:var(--accent)}
+  label.row input:checked::after{
+    content:""; position:absolute; left:6px; top:2px; width:6px; height:11px;
+    border:solid #fff; border-width:0 2.5px 2.5px 0; transform:rotate(45deg);
+  }
+  label.row span{flex:1}
+  label.row input:checked + span{opacity:.5; text-decoration:line-through}
+  .amt{font-weight:600}
+
+  .steps{counter-reset:s}
+  .steps label.row{padding:14px 2px}
+  .steps .num{
+    flex:none; width:28px; height:28px; border-radius:50%; background:var(--accent-soft); color:var(--accent);
+    font-weight:700; font-size:.9rem; display:grid; place-items:center; margin-top:0;
+  }
+  .steps .body{flex:1}
+  .steps .body b.t{display:block; margin-bottom:2px}
+  .steps input{margin-top:3px}
+  .steps label.row input:checked ~ .body{opacity:.5}
+  .steps label.row input:checked ~ .num{background:var(--ok); color:#fff}
+
+  .tip{
+    background:var(--accent-soft); border-radius:14px; padding:12px 14px; margin:6px 0 14px; font-size:.95rem;
+  }
+  .tip b{color:var(--accent)}
+  .temp{white-space:nowrap; font-weight:700; color:var(--accent)}
+
+  .reset{
+    display:block; width:100%; margin:4px 0 14px; padding:12px; border-radius:12px;
+    border:1.5px solid var(--line); background:transparent; color:var(--muted); font:inherit; font-size:.9rem;
+  }
+  footer{text-align:center; color:var(--muted); font-size:.8rem; padding:0 18px 26px}
+  footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="back" href="./">← Alla recept</a>
+  <h1>Räkrisotto med citron</h1>
+  <p>Enkel och krämig · 4 portioner, med parmesan och persilja</p>
+</header>
+
+<div class="wake">
+  <div class="txt">
+    <strong>Håll skärmen tänd</strong>
+    <small id="wakeStatus">Stäng av skärmlåset medan du lagar mat</small>
+  </div>
+  <label class="switch" aria-label="Håll skärmen tänd">
+    <input type="checkbox" id="wakeToggle">
+    <span class="track"></span>
+  </label>
+</div>
+
+<main>
+  <div class="facts">
+    <div class="fact"><b>4</b><span>portioner</span></div>
+    <div class="fact"><b>ca 18 min</b><span>riset kokar</span></div>
+    <div class="fact"><b>ca 40 min</b><span>totalt</span></div>
+  </div>
+
+  <div class="tip">
+    <b>Hemligheten:</b> stek räkorna först, lägg dem åt sidan och vänd ner dem <b>allra sist</b>. Då håller de sig möra.
+  </div>
+
+  <section>
+    <h2>Ingredienser</h2>
+
+    <h3>Räkor</h3>
+    <ul class="checks">
+      <li><label class="row"><input type="checkbox"><span><span class="amt">400 g</span> råa, skalade räkor (tinade om de är frysta)</span></label></li>
+      <li><label class="row"><input type="checkbox"><span><span class="amt">1 msk</span> olivolja till stekning</span></label></li>
+      <li><label class="row"><input type="checkbox"><span>Salt och svartpeppar</span></label></li>
+    </ul>
+
+    <h3>Risotto</h3>
+    <ul class="checks">
+      <li><label class="row"><input type="checkbox"><span><span class="amt">320 g</span> risottoris, arborio eller carnaroli (ca 4 dl)</span></label></li>
+      <li><label class="row"><input type="checkbox"><span><span class="amt">12 dl</span> fisk-, skaldjurs- eller grönsaksbuljong</span></label></li>
+      <li><label class="row"><input type="checkbox"><span><span class="amt">1½ dl</span> torrt vitt vin</span></label></li>
+      <li><label class="row"><input type="checkbox"><span><span class="amt">1</span> gul lök, finhackad</span></label></li>
+      <li><label class="row"><input type="checkbox"><span><span class="amt">2</span> vitlöksklyftor, finhackade</span></label></li>
+      <li><label class="row"><input type="checkbox"><span><span class="amt">1 msk</span> olivolja</span></label></li>
+      <li><label class="row"><input type="checkbox"><span><span class="amt">50 g</span> smör</span></label></li>
+      <li><label class="row"><input type="checkbox"><span><span class="amt">50 g</span> parmesan, finriven</span></label></li>
+      <li><label class="row"><input type="checkbox"><span><span class="amt">1</span> citron, finrivet skal och saft</span></label></li>
+    </ul>
+
+    <h3>Till servering</h3>
+    <ul class="checks">
+      <li><label class="row"><input type="checkbox"><span><span class="amt">3 msk</span> hackad persilja</span></label></li>
+    </ul>
+
+    <div class="tip" style="margin-top:14px">
+      <b>Vinet:</b> Vitt matlagningsvin går bra, men det är ofta saltat. Kolla etiketten och vänta i så fall med att salta till slutet. Inget vin? Ta mer buljong och lite extra citron.
+    </div>
+    <div class="tip" style="margin-top:14px">
+      <b>Räkor med skal och huvud?</b> Köp ca 700–800 g för att få ungefär 400 g skalade. Låt gärna skalen sjuda i buljongen i 15–20 min och sila sedan, det ger mycket smak.
+    </div>
+  </section>
+
+  <section>
+    <h2>Gör så här</h2>
+
+    <h3>Förbered</h3>
+    <ol class="steps">
+      <li><label class="row"><input type="checkbox"><span class="num">1</span><span class="body">Låt buljongen sjuda upp i en kastrull och håll den varm på låg värme.</span></label></li>
+      <li><label class="row"><input type="checkbox"><span class="num">2</span><span class="body">Torka räkorna torra och krydda med salt och peppar. Hetta upp 1 msk olja i en vid panna på medelhög värme och stek <b>1–2 min per sida</b>, tills de precis blivit rosa och ogenomskinliga. <b>Stora räkor, ca 10 cm: 2–3 min per sida</b>, tills de är ogenomskinliga rakt igenom. Lägg åt sidan på ett fat.</span></label></li>
+    </ol>
+
+    <h3>Koka risotton</h3>
+    <ol class="steps">
+      <li><label class="row"><input type="checkbox"><span class="num">3</span><span class="body">Sänk till medelvärme. Tillsätt 1 msk olja och ungefär en tredjedel av smöret. Fräs löken i <b>ca 5 min</b> tills den är mjuk men inte brynt. Låt vitlöken vara med sista minuten.</span></label></li>
+      <li><label class="row"><input type="checkbox"><span class="num">4</span><span class="body">Rör ner riset och fräs i <b>ca 2 min</b>, tills kornen är blanka och lite genomskinliga i kanten.</span></label></li>
+      <li><label class="row"><input type="checkbox"><span class="num">5</span><span class="body">Häll i vinet och rör tills det nästan har kokat in.</span></label></li>
+      <li><label class="row"><input type="checkbox"><span class="num">6</span><span class="body">Tillsätt den varma buljongen, 1–2 slevar i taget. Rör ofta och fyll på när det mesta har sugits upp, <b>ca 18 min</b> totalt. Börja smaka efter 16 min. Riset ska vara krämigt med lite tuggmotstånd. All buljong behövs kanske inte.</span></label></li>
+    </ol>
+
+    <h3>Avsluta &amp; servera</h3>
+    <ol class="steps">
+      <li><label class="row"><input type="checkbox"><span class="num">7</span><span class="body">Ta pannan från värmen. Rör ner resten av smöret, parmesanen, citronskalet och ungefär hälften av citronsaften. Vänd ner räkorna, lägg på lock och låt vila i <b>2 min</b>.</span></label></li>
+      <li><label class="row"><input type="checkbox"><span class="num">8</span><span class="body">Späd med en skvätt buljong om risotton är för fast. Smaka av med salt och citron, strö över persiljan och servera genast. Smaklig måltid!</span></label></li>
+    </ol>
+
+    <div class="tip" style="margin-top:14px">
+      <b>Stora räkor:</b> Servera dem hela ovanpå, eller skär dem i bitar efter stekningen och vänd ner dem. Syns en mörk tarm längs ryggen? Lägg ett grunt snitt och dra ut den före stekning.
+    </div>
+    <div class="tip" style="margin-top:14px">
+      <b>Redan rosa räkor</b> är förkokta. Hoppa över stekningen och värm dem bara i risotton på slutet, annars blir de sega.
+    </div>
+  </section>
+
+  <button class="reset" id="reset">Nollställ alla bockar</button>
+</main>
+
+<footer>
+  Enkel räkrisotto med citron och parmesan
+</footer>
+
+<script>
+(function(){
+  // ---------- Håll skärmen tänd ----------
+  var toggle = document.getElementById('wakeToggle');
+  var status = document.getElementById('wakeStatus');
+  var lock = null;
+  var wanted = false;
+  var IDLE = 'Stäng av skärmlåset medan du lagar mat';
+
+  function supported(){ return 'wakeLock' in navigator; }
+
+  async function acquire(){
+    try{
+      lock = await navigator.wakeLock.request('screen');
+      lock.addEventListener('release', function(){ lock = null; });
+      status.textContent = 'På – skärmen går inte i vila';
+      return true;
+    }catch(e){
+      lock = null;
+      toggle.checked = false;
+      wanted = false;
+      status.textContent = 'Kunde inte aktivera (batterisparläge?). Försök igen.';
+      return false;
+    }
+  }
+
+  async function release(){
+    try{ if(lock){ await lock.release(); } }catch(e){}
+    lock = null;
+    status.textContent = IDLE;
+  }
+
+  if(!supported() || !window.isSecureContext){
+    toggle.disabled = true;
+    status.textContent = window.isSecureContext
+      ? 'Din webbläsare stödjer inte detta'
+      : 'Kräver https – öppna sidan via en länk istället för som fil';
+  }
+
+  toggle.addEventListener('change', function(){
+    wanted = toggle.checked;
+    if(wanted){ acquire(); } else { release(); }
+    try{ localStorage.setItem('rakrisotto-wake', wanted ? '1' : '0'); }catch(e){}
+  });
+
+  // Skärmlåset släpps när fliken döljs – ta det igen när du kommer tillbaka
+  document.addEventListener('visibilitychange', function(){
+    if(document.visibilityState === 'visible' && wanted && !lock){ acquire(); }
+  });
+
+  // ---------- Bocka av ingredienser & steg ----------
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('label.row input[type=checkbox]'));
+  var KEY = 'rakrisotto-checks';
+  var saved = [];
+  try{ saved = JSON.parse(localStorage.getItem(KEY) || '[]'); }catch(e){}
+  boxes.forEach(function(b, i){
+    b.checked = !!saved[i];
+    b.addEventListener('change', function(){
+      try{ localStorage.setItem(KEY, JSON.stringify(boxes.map(function(x){ return x.checked; }))); }catch(e){}
+    });
+  });
+  document.getElementById('reset').addEventListener('click', function(){
+    boxes.forEach(function(b){ b.checked = false; });
+    try{ localStorage.removeItem(KEY); }catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
